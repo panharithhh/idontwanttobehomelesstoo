@@ -3,9 +3,11 @@ from __future__ import annotations
 import os
 from collections.abc import Iterable
 from typing import IO, Any, BinaryIO
+
+from torch._dynamo.variables.iter import ObjectIteratorVariable
 from cs336_basics.bpe import train_bpe
 from cs336_basics.bpe import Tokenizer
-from cs336_basics.Transformer import Linear, Emedding
+from cs336_basics.Transformer import Linear, Embedding
 import numpy.typing as npt
 import torch
 from jaxtyping import Bool, Float, Int
@@ -54,10 +56,10 @@ def run_embedding(
     Returns:
         Float[Tensor, "... d_model"]: Batch of embeddings returned by your Embedding layer.
     """
-    embedding = Emedding(vocab_size, d_model, weights, token_ids )
+    embedding = Embedding(vocab_size, d_model, weights, token_ids )
     out = embedding.forward(token_ids)
-    return out
 
+    return out
 
 def run_swiglu(
     d_model: int,

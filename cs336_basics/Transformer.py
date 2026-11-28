@@ -50,7 +50,7 @@ class Embedding(nn.Module):
 
         output = einsum(self.token_ids, self.weights, "Tensor ..., Tensor vocab_size d_model -> ... d_model")
 
-        return
+        return output
 
 
 
@@ -66,5 +66,3 @@ class Embedding(nn.Module):
 #         Float[Tensor, "... d_model"]: Batch of embeddings returned by your Embedding layer.
 #     """
 #
-
-class
