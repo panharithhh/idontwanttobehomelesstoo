@@ -56,7 +56,8 @@ def run_embedding(
     Returns:
         Float[Tensor, "... d_model"]: Batch of embeddings returned by your Embedding layer.
     """
-    embedding = Embedding(vocab_size, d_model, weights, token_ids )
+    embedding = Embedding(vocab_size, d_model)
+    embedding.weights.data = weights
     out = embedding.forward(token_ids)
 
     return out
