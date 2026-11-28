@@ -41,14 +41,12 @@ class Linear(nn.Module):
 
 class Embedding(nn.Module):
     def __init__(self, vocab_size, d_model, weights, token_ids = None) -> None:
-        self.vocab_size = vocab_size
-        self.d_model =  d_model
-        self.weights = nn.Parameter(torch.empty(self.vocab_size, self.d_model))
+        self.weights = nn.Parameter(torch.empty(vocab_size, d_model))
         self.token_ids = token_ids
 
     def forward(self, token_ids):
 
-        output = einsum(self.token_ids, self.weights, "Tensor ..., Tensor vocab_size d_model -> ... d_model")
+        output = einsum(token_ids, self.weights, "Tensor ..., Tensor vocab_size d_model -> ... d_model")
 
         return output
 
