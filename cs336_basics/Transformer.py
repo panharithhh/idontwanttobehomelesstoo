@@ -22,12 +22,12 @@ class Linear(nn.Module):
     def __init__(self, in_features, out_features, device=None, dtype=None):
 
         super().__init__()
-        self.infeatures = in_features
+        self.in_features = in_features
         self.out_features = out_features
         self.device = device
         self.dtype = dtype
         std = variance_and_std(self.infeatures, self.out_features)
-        self.weights = nn.Parameter(torch.empty((self.infeatures, self.out_features)))
+        self.weights = nn.Parameter(torch.empty((self.in_features, self.out_features)))
         self.weights = trunc_normal_(self.weights, mean=0, std = std, a = -3*std, b=3*std)
 
 
@@ -48,7 +48,7 @@ class Embedding(nn.Module):
 
     def forward(self, token_ids):
 
-        output = einsum(token_ids, self.weights, "Tensor ..., Tensor vocab_size d_model -> ... d_model")
+        output = einsum(token_ids, self.weights, "Tensor ..., vocab_size d_model -> ... d_model")
 
         return output
 
