@@ -40,8 +40,10 @@ class Linear(nn.Module):
         return output
 
 class Embedding(nn.Module):
-    def __init__(self, vocab_size, d_model, weights, token_ids = None) -> None:
-        self.weights = nn.Parameter(torch.empty(vocab_size, d_model))
+    def __init__(self, vocab_size, d_model, weights, token_ids = 0) -> None:
+        std = variance_and_std(vocab_size, d_model)
+        self.weights = nn.Parameter(torch.empty(token_ids,vocab_size, d_model))
+        self.weights = trunc_normal_(self.weights, mean=0, std = std, a = -3*std, b=3*std)
         self.token_ids = token_ids
 
     def forward(self, token_ids):
