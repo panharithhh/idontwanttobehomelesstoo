@@ -36,7 +36,6 @@ def run_linear(
 
     return out
 
-import cs336_basics.
 def run_embedding(
     vocab_size: int,
     d_model: int,
@@ -55,8 +54,9 @@ def run_embedding(
     Returns:
         Float[Tensor, "... d_model"]: Batch of embeddings returned by your Embedding layer.
     """
-
-    raise NotImplementedError
+    embedding = Emedding(vocab_size, d_model, weights, token_ids )
+    out = embedding.forward(token_ids)
+    return out
 
 
 def run_swiglu(
