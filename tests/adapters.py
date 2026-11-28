@@ -5,7 +5,7 @@ from collections.abc import Iterable
 from typing import IO, Any, BinaryIO
 from cs336_basics.bpe import train_bpe
 from cs336_basics.bpe import Tokenizer
-from cs336_basics.Transformer import Linear
+from cs336_basics.Transformer import Linear, Emedding
 import numpy.typing as npt
 import torch
 from jaxtyping import Bool, Float, Int
@@ -36,7 +36,7 @@ def run_linear(
 
     return out
 
-
+import cs336_basics.
 def run_embedding(
     vocab_size: int,
     d_model: int,

@@ -13,7 +13,6 @@ import torch.nn as nn
 class Transgender:
     pass
 
-
 def variance_and_std(in_features, out_features):
     var = 2/(in_features+out_features)
     std = (var)**(1/2)
@@ -39,3 +38,33 @@ class Linear(nn.Module):
         # the output is B,T,128
 
         return output
+
+class Embedding(nn.Module):
+    def __init__(self, vocab_size, d_model, weights, token_ids = None) -> None:
+        self.vocab_size = vocab_size
+        self.d_model =  d_model
+        self.weights = nn.Parameter(torch.empty(self.vocab_size, self.d_model))
+        self.token_ids = token_ids
+
+    def forward(self, token_ids):
+
+        output = einsum(self.token_ids, self.weights, "Tensor ..., Tensor vocab_size d_model -> ... d_model")
+
+        return
+
+
+
+
+
+#     Args:
+#         vocab_size (int): The number of embeddings in the vocabulary
+#         d_model (int): The size of the embedding dimension
+#         weights (Float[Tensor, "vocab_size d_model"]): The embedding vectors to fetch from
+#         token_ids (Int[Tensor, "..."]): The set of token ids to fetch from the Embedding layer
+#   de
+#     Returns:
+#         Float[Tensor, "... d_model"]: Batch of embeddings returned by your Embedding layer.
+#     """
+#
+
+class
